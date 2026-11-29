@@ -13,11 +13,6 @@
       "name": "pdd",
       "source": "./plugins/pdd",
       "description": "Plan-Driven Development plugin for Claude Code. Manage PLAN.md and NOTES.md for AI-assisted development workflows."
-    },
-    {
-      "name": "marksman-lsp",
-      "source": "./plugins/marksman-lsp",
-      "description": "Markdown language server for Claude Code. Provides go-to-definition, find references, completion, and diagnostics for markdown files with wiki-link support."
     }
   ]
 }
