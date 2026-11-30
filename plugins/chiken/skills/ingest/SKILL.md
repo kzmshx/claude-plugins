@@ -12,11 +12,12 @@ argument-hint: "<イベント|記事|動画|文書|メモ> <URL・ファイル�
 ## ステップ 0: 前提を確かめる
 
 1. `date` で今日の日付を取る
-2. CLI を用意する。`chiken --version` が動かなければ、以下の `chiken` を `npx -y @kzmshx/chiken@^0.1` に読み替える。このスキルは 0.1 系の CLI に合わせてある。版が 0.2 以上なら、そう伝えて data-layout.md の CLI の節を読んでから進める
+2. CLI を用意する。`chiken --version` が動かないか 0.2 より古ければ、以下の `chiken` を `npx -y @kzmshx/chiken@^0.2` に読み替える。このスキルは 0.2 系の CLI（「名詞 動詞」の命令と、`--json` の封筒）に合わせてある。データフォルダの形式が古いと `chiken check` が止めるので、そのときは `chiken migrate --dry-run` を見せてから `chiken migrate` を流す
 3. データフォルダを決める。`--root <フォルダ>`、環境変数 `CHIKEN_ROOT`、今いるフォルダから上に `chiken.yaml` を探す、の順。見つからなければ利用者に聞く
 4. データフォルダに `AGENTS.md` があれば読み、そこに書いた決まり（CLI の呼び方、利用者のメモの引き方など）を、このスキルより優先する。データフォルダを開いているプロジェクトのルール（`.claude/rules/` など）も同じ
-5. ID を振る・ノートの枠を作る・知見を足す・つながりを付けるのは、すべて CLI で行い、frontmatter の ID やつながりを手で直さない。CLI は書き換えたあとに点検し、エラーなら書き換えを戻す
-6. 課題の一覧を手元に置く: `chiken ls problems --json`。中身は `chiken show <ID>`
+5. ID を振る・ノートの枠を作る・知見を足す・つながりを付けるのは、すべて CLI で行い、frontmatter の ID やつながりを手で直さない。CLI は書き換えたあとに点検し、エラーが増えたら書き換えを戻す
+6. CLI の結果は `--json` で読む。どの命令も `{version, ok, data, error: {code, message}, check}` を返すので、`ok` と `error.code`（`not_found`・`rolled_back` など）で判断し、`message` の文では判断しない。使い方は `chiken <名詞> <動詞> --help`
+7. 課題の一覧を手元に置く: `chiken problem ls --json`。中身は `chiken show <ID> --json`
 
 ## ステップ 1: インプットの形を決める
 
@@ -25,13 +26,17 @@ argument-hint: "<イベント|記事|動画|文書|メモ> <URL・ファイル�
 | 取り込むもの | まとまり | 媒体 | 置き場所 |
 | :- | :- | :- | :- |
 | カンファレンス・ミートアップ・勉強会 | `sources/events/<YYYY-MM> <名前>/`（`_index.md` に `kind: event`、`type: conference` など） | 登壇は `talk`、そのための調べものは `note` | 登壇はまとまりの直下、メモは `notes/` |
+| インタビュー・会議 | なし（続くものはまとまりにしてよい） | `interview`・`meeting` | `sources/items/<年>/` |
 | 連載・チャンネル・番組 | `sources/series/<名前>/` | `article`・`video`・`podcast` | まとまりの直下 |
 | 単発の記事・動画・文書 | なし | `article`・`video`・`doc` | `sources/items/<年>/` |
 | どのまとまりにも属さない調べもの | なし | `note`（`--type research`） | `sources/items/<年>/` |
 
-- ノートの枠は `chiken source add <媒体> --id <短い名前> --title … --taken live|watched|read|skimmed [--collection <まとまり>] [--day <何日目> --time HH:MM] [--date YYYY-MM-DD] [--url …] [--org …] [--who …] [--file <ファイル名>]` で作る
-  - `--taken` は note 以外で必須。イベントの登壇は `--day` を付けないとセッションにならない
-  - まとまりの `_index.md`（`id`・`kind`・`type`・`name`・`dates`・`days`）は、今は手で作る（data-layout.md の「まとまり」）
+- まとまりは `chiken collection add --id <短い名前> --name … --kind event|series|book [--type conference|meetup|study|webinar] [--dates YYYY-MM-DD,…] [--url …]` で作る
+- ノートの枠は `chiken source add <媒体> --id <短い名前> --title … --taken live|watched|read|skimmed [--collection <まとまり>] [--at <日時>] [--taken-at <受け取った日>] [--url …] [--org …] [--who …] [--file <ファイル名>]` で作る
+  - `--taken` は note 以外で必須
+  - `--at` はインプットそのものの日時（登壇なら開始、記事なら公開）。時刻を書くなら時差も書く（`2026-11-26T10:40+09:00`）。時刻が分からなければ日付だけにし、偽の時刻を書かない。イベントの中で時刻のある `--at` を付けた登壇が、セッションになる
+  - 録画を後で観た、記事を後で読んだときは、受け取った日を `--taken-at` に書く
+  - 媒体やまとまりの種類にない値（ワークショップなど）は、`chiken.yaml` の `vocab` に足してから使う（data-layout.md の「設定」）
 - 受け取り方は利用者に確かめる。その場で聴いた（`live`）、録画を観た（`watched`）、全文を読んだ（`read`）、資料や要約だけ（`skimmed`）。人に配るエクスポートは `firsthand` で `skimmed` の知見を外せるので、取り違えない
 - イベントは、公式のタイムテーブルから登壇の一覧（日・時刻・題・登壇者・会社）を取って枠を作る
 
@@ -60,13 +65,23 @@ frontmatter の項目は data-layout.md の「インプットのノート」に�
    - `author: self` は利用者のメモから取ったものだけにする
    - `author: ai` は、資料をもとに AI が利用者の状況に当てはめて書いたもの
 2. 課題との結び付きは、課題の「今の状態」と照らして決める。後から結ぶときは `chiken tag <インプットの ID>#<n> <課題…>`。迷ったら結ばずに、候補として利用者に見せる
-3. **新しい課題とアクションは、勝手に足さない**。候補（`origin: ai`）として見せ、利用者が採ったものだけを `chiken new problem` / `chiken new action` で足す。利用者が「任せる」と言った範囲は `origin: ai` で足し、足したものを報告に並べる。前後のつながりは `chiken link <後の ID> <前の ID> --kind … --reason …`
-4. 既存のアクションの根拠になる知見は、`chiken set <アクション> basis <今の根拠>,<足す知見>` で足してよい
-5. 人に配りたくない知見やインプットには `chiken insight set <ID>#<n> groups private`（インプットは `chiken set <ID> groups private`）を付ける
+3. **新しい課題とアクションは、勝手に足さない**。候補（`origin: ai`）として見せ、利用者が採ったものだけを `chiken problem add` / `chiken action add` で足す。`--origin` は省けない。利用者が出したものは `self`、利用者が「任せる」と言った範囲で AI が足すものは `ai` にし、足したものを報告に並べる。前後のつながりは `chiken link --from <前> --to <後> --kind … --reason …`
+4. 既存のアクションの根拠になる知見は、`chiken action set <アクション> basis <今の根拠>,<足す知見>` で足してよい
+5. 人に配りたくない知見やインプットには `chiken insight set <ID>#<n> groups private`（インプットは `chiken source set <ID> groups private`）を付ける
+6. 講演が記事を紹介した、記事が論文を引いている、といったインプットどうしの関係は `chiken link --from <参照している側> --to <参照されている側> --kind refer` でつなぐ。同じ話題は `--kind same`
+7. 書き換えが多いとき（イベント 1 つ分など）は、命令を 1 行 1 つの JSON に並べ、`chiken apply <ファイル> --dry-run` で変わるものを確かめてから `chiken apply <ファイル>` で流す。1 回のトランザクションで流れ、途中で失敗したらすべて戻る
+
+## 試した結果を記録する
+
+利用者がアクションを試して結果を話したら、結果をメモの記録に残し、分かったことを知見にする。
+
+1. `chiken source add note --id <短い名前> --title … --type record --action <アクション> --at <日付>` で記録の枠を作り、本文に経緯を書く
+2. 分かったことを `chiken insight add <記録の ID> --text … --kind fact --author self --problems …` で足す。利用者の言葉から取ったものだけを `self` にする
+3. アクションの状態を `chiken action set <アクション> status done`（やめたなら `dropped`、続けるなら `doing`）にする。課題が片付いたかは利用者に聞き、片付いたなら `chiken problem set <課題> status resolved`
 
 ## ステップ 5: 点検して書き出す
 
-1. `chiken check` を流す。エラーは直してから進む。警告（どの課題にも結ばれていない知見など）は報告に書く
+1. `chiken check` を流す。エラーは直してから進む。警告（どの課題にも結ばれていない知見、chiken が読まない見出しなど）は報告に書く
 2. `chiken build` で書き出す。規則（`chiken.yaml` の `rules`）を当てたエクスポートで、止める語が残って止まったら、その知見に `groups: [private]` を付けるか、規則の `replace` に言い換えを足すかを利用者に聞く
 3. 配る zip が要るときだけ `chiken release <エクスポートの名前>` を流す
 
