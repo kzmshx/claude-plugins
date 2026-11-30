@@ -1,0 +1,13 @@
+{
+  "name": "chiken",
+  "description": "chiken のデータフォルダを作り、カンファレンス・記事・動画・調べたことから拾った知見を取り込んで、課題とアクションの地図に書き出すスキル",
+  "version": "0.1.0",
+  "author": {
+    "name": "kzmshx",
+    "url": "https://github.com/kzmshx"
+  },
+  "homepage": "https://github.com/kzmshx/claude-plugins/tree/main/plugins/chiken",
+  "repository": "https://github.com/kzmshx/claude-plugins",
+  "license": "MIT",
+  "keywords": ["chiken", "knowledge", "markdown", "map", "insights"]
+}
