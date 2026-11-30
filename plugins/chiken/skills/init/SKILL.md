@@ -11,7 +11,7 @@ argument-hint: "[<フォルダ>]"
 
 ## ステップ 0: CLI を用意する
 
-- `chiken --help` が動くかを見る。動かなければ、以下の `chiken` を `npx -y @kzmshx/chiken` に読み替える。よく使うなら `npm install -g @kzmshx/chiken` を勧める（Node 22 以上）
+- `chiken --version` が動くかを見る。動かなければ、以下の `chiken` を `npx -y @kzmshx/chiken@^0.1` に読み替える。よく使うなら `npm install -g @kzmshx/chiken` を勧める（Node 22 以上）。このスキルは 0.1 系の CLI に合わせてある
 - CUE があると、書き出す前に schema の検査も流れる。なくても動く
 
 ## ステップ 1: 置き場所と題を決める
@@ -41,4 +41,5 @@ argument-hint: "[<フォルダ>]"
 
 1. `chiken --root <フォルダ> check` を流す。エラーがあれば直す
 2. `chiken --root <フォルダ> build` で `exports/all.html` に書き出し、開き方を伝える
-3. 次にやること: 知見の取り込みは `/chiken:ingest`。人に配る地図を作るときは、`chiken.yaml` の `exports` にエクスポートを足し、見せたくないものに `groups: [private]` を付けて `exclude: [private]` で外す（data-layout.md の「設定」）
+3. 利用者に、データフォルダ固有の決まり（CLI の呼び方、メモの引き方、見せたくないものの扱い）があれば、データフォルダの `AGENTS.md` に書けることを伝える。`/chiken:ingest` はそれを読む
+4. 次にやること: 知見の取り込みは `/chiken:ingest`。人に配る地図を作るときは、`chiken.yaml` の `exports` にエクスポートを足し、見せたくないものに `groups: [private]` を付けて `exclude: [private]` で外す（data-layout.md の「設定」）
