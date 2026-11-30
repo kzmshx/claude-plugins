@@ -31,7 +31,7 @@ argument-hint: "<イベント|記事|動画|文書|メモ> <URL・ファイル�
 - ノートの枠は `chiken source add <媒体> --id <短い名前> --title … --taken live|watched|read|skimmed [--collection <まとまり>] [--day <何日目> --time HH:MM] [--date YYYY-MM-DD] [--url …] [--org …] [--who …] [--file <ファイル名>]` で作る
   - `--taken` は note 以外で必須。イベントの登壇は `--day` を付けないとセッションにならない
   - まとまりの `_index.md`（`id`・`kind`・`type`・`name`・`dates`・`days`）は、今は手で作る（data-layout.md の「まとまり」）
-- 受け取り方は利用者に確かめる。その場で聴いた（`live`）、録画を観た（`watched`）、全文を読んだ（`read`）、資料や要約だけ（`skimmed`）。人に配る書き出しは `firsthand` で `skimmed` の知見を外せるので、取り違えない
+- 受け取り方は利用者に確かめる。その場で聴いた（`live`）、録画を観た（`watched`）、全文を読んだ（`read`）、資料や要約だけ（`skimmed`）。人に配るエクスポートは `firsthand` で `skimmed` の知見を外せるので、取り違えない
 - イベントは、公式のタイムテーブルから登壇の一覧（日・時刻・題・登壇者・会社）を取って枠を作る
 
 ## ステップ 2: 資料を読む
@@ -66,8 +66,8 @@ frontmatter の項目は data-layout.md の「インプットのノート」に�
 ## ステップ 5: 点検して書き出す
 
 1. `chiken check` を流す。エラーは直してから進む。警告（どの課題にも結ばれていない知見など）は報告に書く
-2. `chiken build` で書き出す。規則（`chiken.yaml` の `rules`）を当てた書き出しで、止める語が残って止まったら、その知見に `groups: [private]` を付けるか、規則の `replace` に言い換えを足すかを利用者に聞く
-3. 配る zip が要るときだけ `chiken release <書き出しの名前>` を流す
+2. `chiken build` で書き出す。規則（`chiken.yaml` の `rules`）を当てたエクスポートで、止める語が残って止まったら、その知見に `groups: [private]` を付けるか、規則の `replace` に言い換えを足すかを利用者に聞く
+3. 配る zip が要るときだけ `chiken release <エクスポートの名前>` を流す
 
 ## ステップ 6: 報告
 
