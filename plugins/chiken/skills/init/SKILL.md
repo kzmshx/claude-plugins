@@ -11,8 +11,8 @@ argument-hint: "[<フォルダ>]"
 
 ## ステップ 0: CLI を用意する
 
-- `chiken --version` が動くかを見る。動かなければ、以下の `chiken` を `npx -y @kzmshx/chiken@^0.1` に読み替える。よく使うなら `npm install -g @kzmshx/chiken` を勧める（Node 22 以上）。このスキルは 0.1 系の CLI に合わせてある
-- CUE があると、書き出す前に schema の検査も流れる。なくても動く
+- `chiken --version` が動くかを見る。動かないか 0.2 より古ければ、以下の `chiken` を `npx -y @kzmshx/chiken@^0.2` に読み替える。よく使うなら `npm install -g @kzmshx/chiken` を勧める（Node 22 以上）。このスキルは 0.2 系の CLI に合わせてある
+- 命令の使い方は `chiken <名詞> <動詞> --help`。結果は `--json` で読み、`ok` と `error.code` で判断する
 
 ## ステップ 1: 置き場所と題を決める
 
@@ -27,15 +27,16 @@ argument-hint: "[<フォルダ>]"
 - **コンテキスト** : 課題が属する組織やプロジェクト（勤め先、チーム、個人の開発など）。1 つのデータフォルダに複数置ける。ID は英小文字の短い名前
 - **領域** : 課題の分類（アーキテクチャ、データベース、リリース、組織など）。どれかのコンテキストに属する。並びの順が画面の並びと色の順になる
 - 利用者に、いま向き合っている課題をいくつか挙げてもらい、それを分ける軸として領域を 3〜6 個提案する。決めるのは利用者
-- 決まったら `areas.md` を書き直す。雛形の `main`・`general` は、使わなければ消す
+- 決まったら `areas.md` を書き直す。雛形の `main`・`general` は、使わなければ消す。後から領域を足すときは `chiken area add --id … --name … --sum … --context …`
+- 本文の見出しを英語など別の言葉で書きたいときは、`chiken.yaml` の `sections` に書く（data-layout.md の「設定」）
 
 ## ステップ 3: 最初の課題を足す（任意）
 
-利用者が挙げた課題を、`chiken new problem --name <名前> --area <領域> --now <今の状態> --origin self` で足す。
+利用者が挙げた課題を、`chiken problem add --name <名前> --area <領域> --now <今の状態> --origin self` で足す。
 
 - 名前は「〜したい」「〜で困っている」の形にする。「〜する方法」のような、やり方の形にしない
 - `--now` は今の状態をカンマ区切りで書く。利用者の言葉をそのまま使い、言い換えない
-- 利用者が出したものは `--origin self`、AI が補ったものは `--origin ai`（省くと `ai` になる）
+- 利用者が出したものは `--origin self`、AI が補ったものは `--origin ai`（省けない）
 
 ## ステップ 4: 点検して書き出す
 
