@@ -41,4 +41,4 @@ argument-hint: "[<フォルダ>]"
 
 1. `chiken --root <フォルダ> check` を流す。エラーがあれば直す
 2. `chiken --root <フォルダ> build` で `exports/all.html` に書き出し、開き方を伝える
-3. 次にやること: 知見の取り込みは `/chiken:ingest`。人に配る書き出しを作るときは、`chiken.yaml` の `exports` に書き出しを足し、見せたくないものに `groups: [private]` を付けて `exclude: [private]` で外す（data-layout.md の「設定」）
+3. 次にやること: 知見の取り込みは `/chiken:ingest`。人に配る地図を作るときは、`chiken.yaml` の `exports` にエクスポートを足し、見せたくないものに `groups: [private]` を付けて `exclude: [private]` で外す（data-layout.md の「設定」）
