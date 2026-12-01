@@ -13,15 +13,9 @@
       "name": "pdd",
       "source": "./plugins/pdd",
       "description": "Plan-Driven Development plugin for Claude Code. Manage PLAN.md and NOTES.md for AI-assisted development workflows."
-    },
-    {
-      "name": "chiken",
-      "source": {
-        "source": "git-subdir",
-        "url": "kzmshx/chiken",
-        "path": "plugin"
-      },
-      "description": "chiken のデータフォルダを作り、カンファレンス・記事・動画・調べたことから拾った知見を取り込んで、課題とアクションの地図に書き出すスキル"
     }
-  ]
+  ],
+  "renames": {
+    "chiken": null
+  }
 }
